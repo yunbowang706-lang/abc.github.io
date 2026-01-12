@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历</title>
+    <style>
+        /* --- 全局变量与基础设置 --- */
+        :root {
+            --primary-color: #2c3e50; /* 深岩蓝 - 用于主标题和正文 */
+            --accent-color: #008cba;  /* 专业青 - 用于强调和链接 */
+            --bg-color: #f0f2f5;      /* 浅灰背景 */
+            --text-light: #6c757d;    /* 辅助文字颜色 */
+            --box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* 柔和的阴影 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            line-height: 1.7;
+            color: var(--primary-color);
+            background-color: var(--bg-color);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: var(--box-shadow);
+        }
+
+        /* --- 头部区域（头像与信息） --- */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 40px; /* 头像和文字之间的间距 */
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* 头像样式 */
+        .avatar-container {
+            flex-shrink: 0; /* 防止头像被压缩 */
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%; /* 圆形 */
+            object-fit: cover; /* 保证图片比例正常裁切 */
+            border: 5px solid #fff; /* 白色边框 */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15); /* 头像立体阴影 */
+        }
+
+        .header-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- 通用栏目样式 --- */
+       /* --- 方案一：修改后的 CSS --- */
+section {
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    /* 在每个大模块底部加一条极淡的线 */
+    border-bottom: 1px dashed #edf2f7;
+}
+
+section:last-child {
+    border-bottom: none; /* 最后一项不加线 */
+}
+
+/* 给具体经历项左侧加一条实线，增加层次感 */
+.item {
+    margin-bottom: 30px;
+    padding-left: 20px;
+    border-left: 2px solid #e2e8f0; /* 浅灰色左边框 */
+    transition: border-left 0.3s ease;
+}
+
+.item:hover {
+    border-left: 2px solid var(--accent-color); /* 鼠标悬停时变色，增加动态感 */
+}
+        /* 栏目标题 */
+        h2 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 标题前的小装饰点 */
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* --- 列表项样式 (经历/教育) --- */
+        .item {
+            margin-bottom: 25px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .item-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .item-sub {
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        ul {
+            margin-left: 20px;
+            list-style-type: disc;
+            color: #555;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* --- 技能标签样式 --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: #eef6f9; /* 非常浅的青色背景 */
+            color: var(--accent-color);
+            padding: 6px 15px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-color);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- 响应式适配 (手机端) --- */
+        @media (max-width: 650px) {
+            .container {
+                padding: 30px 20px;
+            }
+            header {
+                flex-direction: column; /* 手机上垂直排列 */
+                text-align: center;
+                gap: 20px;
+            }
+            .contact-info {
+                justify-content: center;
+                flex-direction: column;
+                gap: 5px;
+            }
+            .item-header {
+                flex-direction: column;
+            }
+            .item-date {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="avatar-container">
+            <img src="b_5367777551f9d0ce25b0bee717c63924.jpg" alt="个人头像" class="avatar">
+        </div>
+        <div class="header-text">
+            <h1>您的姓名</h1>
+            <div class="contact-info">
+                <span>📞 19918827304</span>
+                <span>📧 3208865626@qq.com</span>
+                <span>📍 湖南省长沙市</span>
+                </div>
+        </div>
+    </header>
+
+    <section>
+        <h2>个人简介</h2>
+        <p>
+            拥有扎实的计算机科学基础，热衷于全栈开发与新技术探索。具备良好的问题分析能力和团队协作精神。在校期间主导过多个Web应用开发，对前端性能优化和后端架构设计有一定的实践经验。期待加入充满活力的团队，共同创造价值。
+        </p>
+    </section>
+
+    <section>
+        <h2>教育背景</h2>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">重庆交通大学</span>
+                <span class="item-date">2022.09 - 2026.06</span>
+            </div>
+            <div class="item-sub">信息与计算科学 | 本科</div>
+            <ul>
+                <li>GPA: 3.9/5.0 (专业前 5%)</li>
+                <li>主修课程：数学分析、高等代数、数值分析、数据库系统原理、数字图像处理。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>实习经历</h2>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">某知名互联网科技公司</span>
+                <span class="item-date">2025.06 - 2025.09</span>
+            </div>
+            <div class="item-sub">前端开发实习生</div>
+            <ul>
+                <li>参与公司核心 SaaS 平台的前端重构工作，使用 React + TypeScript 提升了代码的可维护性。</li>
+                <li>独立负责“数据可视化大屏”模块开发，利用 ECharts 实现多维度数据动态展示，页面加载速度提升 30%。</li>
+                <li>与产品经理和 UI 设计师紧密配合，高质量还原设计稿，并修复了 20+ 个跨浏览器兼容性 Bug。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>项目经验</h2>
+        <div class="item">
+            <div class="item-header">
+                <span class="item-title">在线协作任务管理系统 (个人独立项目)</span>
+                <span class="item-date">2024.10 - 2024.12</span>
+            </div>
+            <div class="item-sub">全栈开发 | 技术栈：Vue3, Node.js(Koa), MongoDB</div>
+            <ul>
+                <li>设计并实现了一个支持多人实时协作的任务看板系统（类似 Trello）。</li>
+                <li>后端采用 Koa2 搭建 RESTful API，使用 JWT 进行用户身份认证。</li>
+                <li>利用 Socket.io 实现了任务拖拽移动时的实时多端同步功能。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>专业技能</h2>
+        <div class="skills-container">
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag">HTML5 & CSS3</span>
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">Vue.js</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Git & Workflow</span>
+            <span class="skill-tag">MySQL / MongoDB</span>
+            <span class="skill-tag">英语 CET-6</span>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
